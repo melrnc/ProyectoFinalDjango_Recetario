@@ -1,0 +1,36 @@
+{% extends 'gestion/base.html' %} {% block contenido %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card shadow border-0 rounded-3">
+            <div class="card-body p-5">
+                <h2 class="text-center fw-bold mb-4">Iniciar Sesión</h2>
+                {% if form.errors %}
+                    <div class="alert alert-danger text-center p-2" role="alert">
+                        Usuario o contraseña incorrectos. Por favor, inténtalo de nuevo.
+                    </div>
+                {% endif %}
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="username" id="id_username" class="form-control" placeholder="Nombre de usuario" required autofocus>
+                            <label for="id_username">Nombre de usuario</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="password" name="password" id="id_password" class="form-control" placeholder="Contraseña" required>
+                            <label for="id_password">Contraseña</label>
+                        </div>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">Entrar a mi Recetario</button>
+                    </div>
+                </form>
+                <hr class="my-4">
+                <div class="text-center">
+                    <p class="text-muted small">¿Has olvidado tu contraseña? Contacta con el administrador.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "gestion/base.html" %}
+
+{% block contenido %}
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm" style="border-radius: 18px; background: #ffe4b5;">
+                <div class="card-body p-4">
+                    <h3 class="mb-4 text-center" style="color: #7a9cc6;">Contacto</h3>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="id_nombre" class="form-label" style="color: #7a9cc6;">Tu nombre:</label>
+                            <input type="text" name="nombre" id="id_nombre" class="form-control" value="{{ form.nombre.value|default:'' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label" style="color: #7a9cc6;">Correo electrónico:</label>
+                            <input type="email" name="email" id="id_email" class="form-control" value="{{ form.email.value|default:'' }}">
+                        </div>
+                        <div class="mb-3">
+                            <label for="id_mensaje" class="form-label" style="color: #7a9cc6;">Mensaje:</label>
+                            <textarea name="mensaje" id="id_mensaje" class="form-control" rows="5">{{ form.mensaje.value|default:'' }}</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary rounded-pill mt-3" style="background: #7ad1c5; color: #fff; border: none; font-weight: bold; font-size: 1.1rem; box-shadow: 0 2px 8px #7ad1c580;">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

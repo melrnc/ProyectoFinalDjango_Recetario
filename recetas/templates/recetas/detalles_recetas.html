@@ -1,0 +1,37 @@
+<!-- Esta plantilla muestra el detalle de una receta específica. -->
+ 
+{% extends "gestion/base.html" %}
+
+{% block contenido %}
+    <div class="container mt-4">
+        <div class="card shadow-sm border-0 mb-4" style="border-radius: 18px; background: #f3f0ff;">
+            <div class="card-body">
+                <h1 class="fw-bold mb-3" style="color: #7a9cc6; font-size: 2.2rem;">{{ receta.titulo }}</h1>
+                <div class="mb-3" style="font-size: 1.15rem;">
+                    <span class="badge rounded-pill bg-info text-dark me-2">{{ receta.categoria.nombre|default:"Sin categoría" }}</span>
+                    <span class="badge rounded-pill bg-success me-2">Dificultad: {{ receta.get_dificultad_display }}</span>
+                    <span class="badge rounded-pill bg-warning text-dark me-2">Tiempo: {{ receta.tiempo_preparacion }} min</span>
+                    <span class="badge rounded-pill bg-secondary">Autor: {{ receta.autor.username }}</span>
+                </div>
+                {% if receta.imagen %}
+                    <div class="text-center mb-4">
+                        <img src="{{ receta.imagen.url }}" alt="Imagen del postre" class="img-fluid rounded shadow-sm" style="max-height:220px;">
+                    </div>
+                {% endif %}
+                <h3 class="mt-4 mb-2" style="color: #a85d8e; font-size: 1.5rem;">Descripción</h3>
+                <p class="fs-4 mt-3">{{ receta.descripcion }}</p>
+                <h3 class="mt-4 mb-2" style="color: #a85d8e; font-size: 1.5rem;">Pasos a seguir (Instrucciones)</h3>
+                <div class="fs-5 mt-3 mb-4">{{ receta.instrucciones|linebreaks }}</div>
+                <h3 class="mt-4 mb-2" style="color: #a85d8e; font-size: 1.5rem;">Ingredientes</h3>
+                <div class="mb-3 mt-3" style="font-size: 1.15rem;">
+                    {% for ingrediente in receta.ingredientes.all %}
+                        <span class="badge bg-light text-dark border border-info me-2 mb-2" style="font-size: 1.1rem;">{{ ingrediente.nombre }} <span class="text-muted">- {{ ingrediente.cantidad }}</span></span>
+                    {% empty %}
+                        <span class="text-muted">No hay ingredientes anotados para esta receta.</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        <p class="text-center mt-4"><a href="{% url 'recetas:lista_recetas' %}" class="btn btn-outline-primary">⬅ Volver al listado</a></p>
+    </div>
+{% endblock %}

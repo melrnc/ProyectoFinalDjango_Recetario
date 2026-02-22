@@ -1,0 +1,11 @@
+# Entorno virtual
+entorno_django/
+venv/
+env/
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+
+# VS Code
+.vscode/

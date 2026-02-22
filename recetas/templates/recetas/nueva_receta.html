@@ -1,0 +1,58 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-7">
+        <div class="card shadow border-0 rounded-3">
+            <div class="card-body p-5">
+                <h2 class="text-center fw-bold mb-4">Crear nueva receta</h2>
+                <form method="post" enctype="multipart/form-data">
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                {% for field, errors in form.errors.items %}
+                                    {% for error in errors %}
+                                        <li><strong>{{ field|capfirst }}:</strong> {{ error }}</li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <div class="form-floating mb-3">
+                            <input type="text" name="titulo" id="id_titulo" class="form-control" placeholder="Título" required value="{{ form.titulo.value|default:'' }}">
+                            <label for="id_titulo">Título</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea name="descripcion" id="id_descripcion" class="form-control" placeholder="Descripción" style="height: 60px;">{{ form.descripcion.value|default:'' }}</textarea>
+                            <label for="id_descripcion">Descripción</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <textarea name="instrucciones" id="id_instrucciones" class="form-control" placeholder="Instrucciones" style="height: 120px;">{{ form.instrucciones.value|default:'' }}</textarea>
+                            <label for="id_instrucciones">Instrucciones</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="number" name="tiempo_preparacion" id="id_tiempo_preparacion" class="form-control" placeholder="Tiempo de preparación" min="1" required value="{{ form.tiempo_preparacion.value|default:'' }}">
+                            <label for="id_tiempo_preparacion">Tiempo preparación (minutos)</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <select name="dificultad" id="id_dificultad" class="form-control">
+                                <option value="facil" {% if form.dificultad.value == 'facil' %}selected{% endif %}>Fácil</option>
+                                <option value="media" {% if form.dificultad.value == 'media' %}selected{% endif %}>Media</option>
+                                <option value="dificil" {% if form.dificultad.value == 'dificil' %}selected{% endif %}>Difícil</option>
+                            </select>
+                            <label for="id_dificultad">Dificultad</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            {{ form.categoria }}
+                        </div>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg shadow-sm">Guardar receta</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

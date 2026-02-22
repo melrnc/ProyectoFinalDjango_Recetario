@@ -1,0 +1,42 @@
+{% extends "gestion/base.html" %}
+
+{% block contenido %}
+    <h2 class="text-center mb-5 mt-5">Nuestras Recetas</h2>
+    {% if recetas %}
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for receta in recetas %}
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0" style="border-radius: 18px; overflow: hidden; background: #fae6ef; margin-bottom: 24px;">
+                    <div class="card-body p-4">
+                        <h5 class="card-title fw-bold text-center mb-3" style="font-size: 1.35rem; color: #7a9cc6;">{{ receta.titulo }}</h5>
+                        <span class="badge rounded-pill bg-info text-dark mb-3" style="background: #7ad1c5; color: #fff; font-size: 1rem;">{{ receta.categoria.nombre }}</span>
+                        <div class="mb-3 text-center">
+                            {% if receta.imagen %}
+                                <img src="{{ receta.imagen.url }}" alt="Imagen del postre" class="img-thumbnail" style="max-width: 80px; max-height: 80px; border-radius: 12px; border: 2px solid #b2e7e8;">
+                            {% endif %}
+                        </div>
+                        <p class="mb-2 text-center" style="color: #7a9cc6;"><strong>Dificultad:</strong> {{ receta.get_dificultad_display }}</p>
+                        <div class="d-grid mt-3">
+                            <a href="{% url 'recetas:detalles_recetas' receta.id %}" class="btn btn-primary btn-sm rounded-pill" style="background: #c7e9b0; border: none; color: #4a7c59; font-weight: bold;">Ver receta</a>
+                        </div>
+                        <div class="d-grid mt-2">
+                            <form action="{% url 'recetas:eliminar_receta' receta.id %}" method="post" style="display:inline; width: 100%;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm rounded-pill w-100" style="background: #fbd6e3; color: #7a9cc6; border: none; font-weight: bold;">Eliminar receta</button>
+                            </form>
+                        </div>
+                        <div class="d-grid mt-2">
+                            <a href="{% url 'recetas:editar_receta' receta.id %}" class="btn btn-warning btn-sm rounded-pill w-100" style="background: #ffe4b5; color: #7a9cc6; border: none; font-weight: bold;">Editar receta</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+        <p>No hay recetas todavía. <a href="/admin">Ve al admin para crear una</a>.</p>
+    {% endif %}
+    <p class="text-center mt-5"><a href="{% url 'gestion:inicio' %}">Volver al inicio</a></p>
+{% endblock %}

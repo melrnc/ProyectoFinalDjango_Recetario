@@ -1,0 +1,97 @@
+/* He decidido cambiar el color de fondo de la web por un rosa crema muy suave
+   para que la lectura de las recetas sea más cómoda y tenga un toque dulce. */
+body {
+    background-color: #fff5f8; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #5d5d5d;
+}
+
+/* Le doy un estilo personalizado a las tarjetas de las recetas. 
+   Uso un lila muy tenue y una transición suave para que se eleven al pasar el ratón. */
+.card {
+    border: none;
+    border-radius: 15px;
+    background-color: #f3f0ff; /* Lila pastel muy claro */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(230, 230, 250, 0.5);
+}
+
+/* Personalizo la barra de navegación. */
+.navbar {
+    border-bottom: 2px solid #cce3ff;
+}
+
+.navbar-brand {
+    color: #fff;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.nav-link {
+    color: #fff;
+    font-weight: 500;
+}
+
+.btn-secondary {
+    color: #fff;
+}
+
+/* Detalles pequeños, como sombras y transiciones */
+.alert {
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 24px 0;
+    color: #fff;
+    background: #3eb489;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 2px 16px rgba(62, 180, 137, 0.08);
+    border-top: 2px solid #cce3ff;
+    font-size: 1.1rem;
+    letter-spacing: 0.2px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 12px 32px;
+}
+}
+}
+
+/* Estilo para imágenes decorativas en el inicio */
+.decoracion-inicio {
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(230, 130, 180, 0.15);
+    transition: transform 0.25s, box-shadow 0.25s;
+    background: #fff6fa;
+    padding: 12px;
+    margin-bottom: 10px;
+    max-width: 220px;
+    max-height: 150px;
+    object-fit: cover;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+.decoracion-inicio:hover {
+    transform: scale(1.04) rotate(-2deg);
+    box-shadow: 0 16px 32px rgba(230, 130, 180, 0.22);
+}
+.decoracion-titulo {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #a85d8e;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+}
+}
